@@ -1,178 +1,357 @@
 # KacongCode
 
-KacongCode adalah aplikasi AI coding open-source untuk **Linux** dan **Windows**,
-dibangun di atas [OpenCode](https://github.com/anomalyco/opencode).
+KacongCode adalah aplikasi **AI coding** untuk **Linux** dan **Windows** yang
+berjalan langsung di komputer kamu. Kamu bisa mengobrol dengan model AI untuk
+menulis, membaca, dan mengubah kode di project kamu, menjalankan perintah,
+mengelola file, dan memakai tool — semuanya dari satu aplikasi.
 
-Aplikasi berjalan di mesin kamu sendiri. File dan prompt tetap lokal, kecuali
-request yang memang kamu kirim ke provider AI pilihanmu.
+KacongCode dibangun di atas [OpenCode](https://github.com/anomalyco/opencode)
+dan tetap memakai engine, tool, plugin, serta runtime agent yang sama. Yang
+berbeda adalah tampilan, nama, installer, dan sejumlah fitur tambahan yang
+membuatnya lebih bebas dipakai.
+
+File dan prompt tetap ada di mesin kamu. Data hanya keluar saat kamu memang
+mengirim request ke provider AI pilihanmu.
+
+---
+
+## Apa yang bisa kamu lakukan?
+
+- **Ngobrol dengan AI soal kode** — tanya, minta perbaikan, minta refactor, atau
+  suruh AI membaca seluruh project.
+- **Biarkan AI mengerjakan tugas** — AI bisa membaca file, menulis file,
+  menjalankan perintah, dan memakai tool yang tersedia di project.
+- **Pakai model apa saja** — provider cloud favoritmu, atau model lokal yang
+  berjalan di komputer sendiri.
+- **Kelola banyak sesi dan project** — setiap pekerjaan punya sesi sendiri yang
+  bisa dilanjutkan kapan saja.
+- **Pantau pemakaian** — lihat estimasi token dan biaya, lalu reset kalau mau
+  mulai dari nol.
+
+---
 
 ## Fitur
 
-- **Unlimited free AI coding** — tidak ada edisi berbayar, activation key, atau
-  batas pesan dari sisi aplikasi. Hubungkan provider sendiri atau model lokal.
-- **Auto JB** — satu toggle di Settings menerapkan instruction set yang bisa
-  dikonfigurasi ke setiap request model, menggantikan `AGENTS.md` workspace.
-- **Full OpenCode experience** — session, tool, plugin, project, dan local agent
-  runtime, dengan antarmuka KacongCode.
-- **Windows desktop app** — installer normal, shortcut Start Menu, dan updater
-  di dalam aplikasi.
-- **Fresh reset** — membackup session lokal, menghapus data usage lokal,
-  merotasi identitas client lokal, dan bisa merotasi network egress kalau sudah
-  dikonfigurasi.
-- **Network options** — routing Tor dan SOCKS5 opsional untuk request yang
-  didukung.
-- **Usage dashboard** — estimasi token dan biaya lokal, plus reset counter
-  kapan pun kamu mau mulai dari nol.
+### Unlimited free AI coding
+Tidak ada edisi berbayar, tidak ada activation key, dan tidak ada batas jumlah
+pesan dari sisi aplikasi. Kamu bebas memakai KacongCode selama yang kamu mau.
+Cukup hubungkan provider AI milikmu sendiri, atau jalankan model lokal, dan
+mulai coding.
 
-## Isi repositori
+### Auto JB
+Satu toggle di **Settings** yang menerapkan satu set instruksi (instruction set)
+ke **setiap** request model. Saat aktif, instruksi ini menggantikan `AGENTS.md`
+workspace, jadi kamu tidak perlu menaruh file konfigurasi di tiap project.
+Instruction set-nya bisa kamu pilih dari preset yang tersedia atau tulis
+sendiri. Cocok kalau kamu ingin perilaku model yang konsisten di semua project.
 
-```
-packages/
-  cli/       CLI + TUI KacongCode (binary Linux & Windows)
-  app/       UI web/desktop
-  desktop/   shell Electron
-  core/      engine agent, tool, session
-  server/    server HTTP/WebSocket lokal
-  tui/       antarmuka terminal
-  ui/        komponen design system
-script/      skrip rilis, installer, dan build
-installer/   Inno Setup installer Windows
-shortcuts/   launcher Windows
-VERSION      versi rilis KacongCode
-```
+### Full OpenCode experience
+Semua yang kamu kenal dari OpenCode tetap ada: session, tool, plugin, project,
+dan local agent runtime. Bedanya, semuanya dibungkus dengan antarmuka
+**KacongCode** yang lebih rapi dan mudah dipakai.
 
-## Build dari source
+### Windows desktop app
+Tersedia aplikasi desktop Windows berupa **installer normal** — tinggal
+next-next-finish. Installer membuat shortcut **Start Menu** (dan opsional
+desktop), plus **updater di dalam aplikasi** supaya kamu selalu dapat versi
+terbaru tanpa download ulang manual.
 
-### Kebutuhan
+### Fresh reset
+Satu tombol untuk memulai dari kondisi bersih. Fresh reset akan:
 
-- [Bun](https://bun.sh) `1.4.4` (lihat `packageManager` di `package.json`)
-- Git, `tar`, dan `zip` untuk packaging
-- Linux x64/arm64 atau Windows x64/arm64
+- membackup session lokal kamu,
+- menghapus data usage lokal,
+- merotasi identitas client lokal, dan
+- merotasi network egress jika kamu sudah mengonfigurasinya.
 
-### Install dependency
+Berguna kalau kamu ingin memulai ulang tanpa kehilangan data penting.
+
+### Network options
+KacongCode mendukung routing **Tor** dan **SOCKS5** secara opsional untuk
+request yang mendukung. Kamu bisa memilih jalur koneksi lewat Settings atau
+environment variable. Fitur ini opsional — kalau tidak dipakai, koneksi berjalan
+langsung seperti biasa.
+
+### Usage dashboard
+Lihat estimasi **token** dan **biaya** pemakaian langsung dari aplikasi, lalu
+reset counter kapan pun kamu ingin mulai dari angka nol. Semua data usage
+disimpan lokal.
+
+---
+
+## Kebutuhan sistem
+
+| Platform | Kebutuhan |
+| --- | --- |
+| Windows | Windows 10/11, 64-bit |
+| Linux | Distribusi Linux 64-bit (x64 atau arm64) |
+| Jaringan | Koneksi internet untuk provider cloud (tidak perlu untuk model lokal) |
+| Provider | Akun provider AI pilihanmu, atau model lokal (mis. Ollama) |
+
+---
+
+## Instalasi
+
+### Windows — pakai installer (disarankan)
+
+1. Buka halaman **Releases** repositori ini.
+2. Unduh file installer terbaru, misalnya `KacongCode-Setup-1.0.2.exe`.
+3. Jalankan installer, lalu ikuti wizard sampai selesai.
+4. Setelah selesai, buka **KacongCode** dari **Start Menu**.
+
+Installer juga membuat shortcut **KacongCode CLI** untuk membuka command line
+KacongCode, dan **Uninstall KacongCode** untuk menghapus aplikasi.
+
+### Windows — pakai binary CLI (portable)
+
+Kalau kamu hanya butuh versi command line:
+
+1. Unduh `kacongcode-windows-x64.exe` dari halaman **Releases**.
+2. Simpan di folder pilihanmu, misalnya `C:\Tools\KacongCode\`.
+3. Tambahkan folder itu ke **PATH**, atau jalankan langsung dengan path lengkap.
+4. Buka PowerShell dan cek:
+
+   ```powershell
+   kacongcode --version
+   ```
+
+### Linux — pakai binary CLI
+
+1. Unduh `kacongcode-linux-x64` dari halaman **Releases**.
+2. Beri izin eksekusi dan pindahkan ke folder yang ada di `PATH`:
+
+   ```bash
+   chmod +x kacongcode-linux-x64
+   sudo mv kacongcode-linux-x64 /usr/local/bin/kacongcode
+   ```
+3. Cek instalasi:
+
+   ```bash
+   kacongcode --version
+   ```
+
+---
+
+## Menjalankan pertama kali
+
+Buka terminal (atau **KacongCode CLI** di Windows), lalu jalankan:
 
 ```bash
-cd /home/kacongcode
-bun install --frozen-lockfile
+kacongcode
 ```
 
-### Build CLI Linux
+KacongCode akan terbuka dalam mode antarmuka terminal (TUI). Dari sini kamu
+bisa langsung mulai sesi baru di folder tempat kamu menjalankannya.
+
+Untuk membuka project tertentu:
 
 ```bash
-OPENCODE_CHANNEL=latest OPENCODE_VERSION=1.0.2 \
-  OPENCODE_TARGET=linux-x64 \
-  bun run --cwd packages/cli build
-```
-
-Hasil:
-
-```
-packages/cli/dist/cli-linux-x64/bin/opencode
-```
-
-### Build CLI Windows
-
-```bash
-OPENCODE_CHANNEL=latest OPENCODE_VERSION=1.0.2 \
-  OPENCODE_TARGET=windows-x64 \
-  bun run --cwd packages/cli build
-```
-
-Hasil:
-
-```
-packages/cli/dist/cli-windows-x64/bin/opencode.exe
-```
-
-Cross-compile dari Linux ke Windows didukung karena Bun menghasilkan binary
-mandiri untuk target `windows-x64`.
-
-### Build dua-duanya sekaligus
-
-```bash
-chmod +x scripts/build-cli.sh
-./scripts/build-cli.sh linux-x64 windows-x64
-```
-
-Binary hasil build disalin ke:
-
-```
-releases/kacongcode-linux-x64
-releases/kacongcode-windows-x64.exe
-```
-
-### Menjalankan
-
-```bash
-./releases/kacongcode-linux-x64 --help
-./releases/kacongcode-linux-x64 /path/ke/project
+kacongcode /path/ke/project
 ```
 
 Di Windows:
 
 ```powershell
-.\releases\kacongcode-windows-x64.exe --help
-.\releases\kacongcode-windows-x64.exe C:\path\ke\project
+kacongcode C:\path\ke\project
 ```
 
-Nama perintah yang tampil di bantuan dan `--version` adalah `kacongcode`,
-karena build mengeset `OPENCODE_CLI_NAME="kacongcode"`.
+### Menghubungkan provider AI
 
-Catatan: identifier internal warisan upstream tetap memakai nama paket
-`@opencode/*`, variabel build `OPENCODE_*`, dan folder data `opencode` supaya
-plugin, config, dan session yang sudah ada tetap kompatibel. Yang di-rebrand
-adalah nama produk, perintah, installer, shortcut, app id desktop, dan prefix
-environment milik fork (`KACONGCODE_*`).
-
-### Build desktop
-
-Desktop shell memakai Electron. Build Windows paling mudah dijalankan di
-Windows (Electron + Inno Setup 6):
-
-```powershell
-bun install --frozen-lockfile
-bun run --cwd packages/desktop build
-bun run script/stage-installer.ts
-```
-
-Build Linux memakai `electron-builder` dari `packages/desktop`:
+Sebelum bisa mengobrol, hubungkan provider AI yang kamu punya:
 
 ```bash
-bun install --frozen-lockfile
-bun run --cwd packages/desktop build
-bunx electron-builder --linux AppImage deb --config packages/desktop/electron-builder.yml
+kacongcode auth login
 ```
 
-## Konfigurasi
+Perintah ini menampilkan daftar provider. Pilih satu, ikuti instruksi login
+(misalnya membuka browser atau memasukkan API key), lalu selesai.
 
-KacongCode memakai variabel environment yang sama dengan build lama, dengan
-prefix `KACONGCODE_`:
+Untuk melihat provider dan akun yang sudah terhubung:
+
+```bash
+kacongcode auth list
+```
+
+Untuk keluar dari akun:
+
+```bash
+kacongcode auth logout
+```
+
+Kalau kamu memakai **model lokal**, jalankan dulu server modelnya (misalnya
+Ollama), lalu tambahkan sebagai provider saat menjalankan KacongCode. Model lokal
+tidak butuh akun cloud.
+
+### Memilih model
+
+Saat berada di sesi, buka pemilih model di antarmuka untuk mengganti model.
+Dari command line kamu juga bisa menentukan model saat menjalankan perintah:
+
+```bash
+kacongcode run --model provider/model "jelaskan project ini"
+```
+
+Lihat semua model yang tersedia:
+
+```bash
+kacongcode models
+```
+
+---
+
+## Cara menggunakan
+
+### Mulai sesi
+
+Jalankan `kacongcode` di folder project. Ketik pertanyaan atau instruksi di
+kotak input, misalnya:
+
+- "Jelaskan struktur project ini."
+- "Perbaiki error di file `src/app.ts`."
+- "Tambahkan unit test untuk fungsi `parseConfig`."
+
+AI akan membaca file, menampilkan perubahan, dan meminta izin sebelum
+menjalankan aksi yang mengubah sesuatu.
+
+### Lanjutkan sesi sebelumnya
+
+```bash
+kacongcode --continue            # lanjutkan sesi terakhir
+kacongcode --session <id>        # lanjutkan sesi tertentu
+```
+
+### Kirim satu perintah langsung (tanpa TUI)
+
+```bash
+kacongcode run "ringkas isi README project ini"
+```
+
+### Kelola sesi
+
+```bash
+kacongcode session list          # daftar sesi
+kacongcode session export <id>   # ekspor sesi ke JSON
+kacongcode session import file.json
+kacongcode session delete <id>
+```
+
+### Memeriksa pemakaian
+
+```bash
+kacongcode usage                 # limit, waktu reset, aktivitas lokal
+kacongcode usage --json          # keluaran JSON
+kacongcode stats                 # statistik pemakaian
+```
+
+### Reset data lokal
+
+```bash
+kacongcode reset                 # reset ringan: counter usage saja
+kacongcode reset --deep          # reset penuh: session + rotasi fingerprint
+kacongcode reset --nuke-credentials  # reset penuh + hapus kredensial provider
+```
+
+> `--deep` dan `--nuke-credentials` bersifat destruktif. Baca dulu ringkasan yang
+> ditampilkan sebelum konfirmasi.
+
+### Cek kesehatan instalasi
+
+```bash
+kacongcode doctor
+```
+
+Perintah ini memeriksa server, folder data, dan dependency opsional, lalu
+menampilkan apa yang perlu diperbaiki.
+
+### Menjalankan sebagai server lokal
+
+```bash
+kacongcode serve
+```
+
+Berguna kalau kamu ingin menghubungkan client lain (browser atau aplikasi
+desktop) ke engine KacongCode yang sama.
+
+---
+
+## Pengaturan
+
+Beberapa perilaku bisa diatur lewat environment variable:
 
 | Variabel | Fungsi |
 | --- | --- |
-| `KACONGCODE_EGRESS` | pilih egress `direct`, `warp`, atau `tor` |
-| `KACONGCODE_FORCE_TOR` | paksa lewat Tor |
+| `KACONGCODE_EGRESS` | pilih jalur koneksi: `direct`, `warp`, atau `tor` |
+| `KACONGCODE_FORCE_TOR` | paksa semua request lewat Tor |
 | `KACONGCODE_AUTO_ROTATE` | rotasi egress otomatis |
-| `KACONGCODE_FREE_FALLBACK` | fallback provider gratis |
-| `KACONGCODE_CURL_IMPERSONATE` | path binary curl-impersonate |
-| `KACONGCODE_TOR_BIN` | path binary Tor |
+| `KACONGCODE_FREE_FALLBACK` | fallback ke provider gratis |
+| `KACONGCODE_CURL_IMPERSONATE` | path ke binary curl-impersonate |
+| `KACONGCODE_TOR_BIN` | path ke binary Tor |
 
-Semua pengaturan juga tersedia lewat:
+Lihat pengaturan yang sedang aktif, termasuk path data dan environment:
 
 ```bash
 kacongcode settings
+kacongcode settings --json
 ```
 
-## Verifikasi build
+### Auto JB
 
-```bash
-# cek arsitektur dan versi
-file releases/kacongcode-linux-x64
-./releases/kacongcode-linux-x64 --version
+Buka **Settings** di antarmuka, aktifkan **Auto JB**, lalu pilih preset yang
+kamu inginkan. Setelah aktif, instruction set diterapkan ke setiap request
+model, menggantikan `AGENTS.md` workspace. Matikan lagi kapan pun kamu ingin
+kembali memakai `AGENTS.md` per project.
 
-# checksum
-sha256sum releases/kacongcode-*
-```
+### Opsi jaringan (Tor / SOCKS5)
+
+Pilih jalur koneksi lewat **Settings → Network**, atau set
+`KACONGCODE_EGRESS=tor` / `KACONGCODE_FORCE_TOR=1` sebelum menjalankan
+KacongCode. Pastikan binary Tor tersedia (atau tunjuk lewat `KACONGCODE_TOR_BIN`)
+jika kamu memilih Tor. Untuk SOCKS5, arahkan proxy lewat environment proxy
+standar atau pengaturan network yang tersedia di aplikasi.
+
+---
+
+## Windows desktop app
+
+Setelah instalasi lewat installer:
+
+- **Start Menu → KacongCode** membuka aplikasi desktop.
+- **Start Menu → KacongCode CLI** membuka command line.
+- **Start Menu → Uninstall KacongCode** menghapus aplikasi.
+
+Aplikasi desktop punya **updater bawaan**. Saat ada versi baru, KacongCode akan
+memberi tahu dan kamu bisa memperbarui langsung dari dalam aplikasi tanpa
+download ulang manual.
+
+---
+
+## Pertanyaan umum
+
+**Apakah KacongCode berbayar?**
+Tidak. Tidak ada edisi berbayar, activation key, atau batas pesan dari sisi
+aplikasi. Kamu hanya perlu provider AI milikmu sendiri atau model lokal.
+
+**Apakah data saya dikirim ke suatu tempat?**
+Data tetap di komputer kamu. Hanya request yang kamu kirim ke provider AI
+pilihanmu yang keluar dari mesin.
+
+**Apakah saya wajib punya API key?**
+Untuk provider cloud, ya — pakai akun/API key milikmu. Untuk model lokal, tidak
+perlu akun cloud.
+
+**Di mana data disimpan?**
+Di folder data lokal KacongCode. Jalankan `kacongcode settings` untuk melihat
+path persisnya di mesinmu.
+
+**Bagaimana cara kembali ke kondisi bersih?**
+Pakai **Fresh reset** di aplikasi, atau `kacongcode reset --deep` dari command
+line. Session lama dibackup lebih dulu sebelum dihapus.
+
+**Bagaimana cara update?**
+Di Windows, pakai updater bawaan aplikasi. Untuk binary CLI, unduh versi terbaru
+dari halaman **Releases** lalu ganti binary lama.
+
+---
 
 ## Lisensi
 
