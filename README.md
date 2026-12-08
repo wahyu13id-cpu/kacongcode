@@ -6,6 +6,24 @@ dibangun di atas [OpenCode](https://github.com/anomalyco/opencode).
 Aplikasi berjalan di mesin kamu sendiri. File dan prompt tetap lokal, kecuali
 request yang memang kamu kirim ke provider AI pilihanmu.
 
+## Fitur
+
+- **Unlimited free AI coding** — tidak ada edisi berbayar, activation key, atau
+  batas pesan dari sisi aplikasi. Hubungkan provider sendiri atau model lokal.
+- **Auto JB** — satu toggle di Settings menerapkan instruction set yang bisa
+  dikonfigurasi ke setiap request model, menggantikan `AGENTS.md` workspace.
+- **Full OpenCode experience** — session, tool, plugin, project, dan local agent
+  runtime, dengan antarmuka KacongCode.
+- **Windows desktop app** — installer normal, shortcut Start Menu, dan updater
+  di dalam aplikasi.
+- **Fresh reset** — membackup session lokal, menghapus data usage lokal,
+  merotasi identitas client lokal, dan bisa merotasi network egress kalau sudah
+  dikonfigurasi.
+- **Network options** — routing Tor dan SOCKS5 opsional untuk request yang
+  didukung.
+- **Usage dashboard** — estimasi token dan biaya lokal, plus reset counter
+  kapan pun kamu mau mulai dari nol.
+
 ## Isi repositori
 
 ```
