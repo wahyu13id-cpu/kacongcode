@@ -145,7 +145,7 @@ jobs:
       - name: Stage release asset
         run: |
           mkdir -p dist/release-linux
-          install -m 0755 dist-cli-linux/cli-linux-x64-baseline/bin/opencode dist/release-linux/kacongcode-linux-x64
+          install -m 0755 packages/cli/dist-cli-linux/cli-linux-x64-baseline/bin/opencode dist/release-linux/kacongcode-linux-x64
           dist/release-linux/kacongcode-linux-x64 --version
 
       - name: Upload Linux release asset
