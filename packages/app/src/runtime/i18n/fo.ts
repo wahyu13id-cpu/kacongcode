@@ -671,7 +671,7 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} onnur",
   "settings.about.firstPublished": "Fyrst útgivið í Missouri í USA",
   "settings.about.firstIllustrated": "Fyrst myndprýdd í London í Onglandi",
-  "settings.about.website": "github.com/kacongcode/kacongcode",
+  "settings.about.website": "github.com/wahyu13id-cpu/kacongcode",
   "settings.about.description": "KacongCode, opna keldukoduumboðnum",
   "settings.about.typeset": "Skriftsett í Inter og IBM Plex Mono",
   "settings.about.tagline": "AI kann ikki byggja góða ritbúnað, uttan teg",

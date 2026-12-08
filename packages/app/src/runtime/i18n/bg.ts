@@ -677,7 +677,7 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} други",
   "settings.about.firstPublished": "Първо публикувано в Мисури, САЩ",
   "settings.about.firstIllustrated": "Първо илюстрирано в Лондон, Англия",
-  "settings.about.website": "github.com/kacongcode/kacongcode",
+  "settings.about.website": "github.com/wahyu13id-cpu/kacongcode",
   "settings.about.description": "KacongCode, агентът за кодиране с отворен код",
   "settings.about.typeset": "Набор в Inter и IBM Plex Mono",
   "settings.about.tagline": "AI не може да създаде страхотен софтуер без вас",

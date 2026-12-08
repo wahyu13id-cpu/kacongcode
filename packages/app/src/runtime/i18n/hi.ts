@@ -676,7 +676,7 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} अन्य",
   "settings.about.firstPublished": "पहली बार मिसौरी, अमेरिका में प्रकाशित",
   "settings.about.firstIllustrated": "पहली बार लंदन, इंग्लैंड में चित्रित",
-  "settings.about.website": "github.com/kacongcode/kacongcode",
+  "settings.about.website": "github.com/wahyu13id-cpu/kacongcode",
   "settings.about.description": "KacongCode, ओपन-सोर्स कोडिंग एजेंट",
   "settings.about.typeset": "Inter और IBM Plex Mono में अक्षर-संयोजन",
   "settings.about.tagline": "आपके बिना AI बेहतरीन सॉफ़्टवेयर नहीं बना सकता",

@@ -23,7 +23,7 @@
   #define AppVersion "1.0.2"
 #endif
 #define AppPublisher  "KacongCode"
-#define AppURL        "https://github.com/kacongcode/kacongcode"
+#define AppURL        "https://github.com/wahyu13id-cpu/kacongcode"
 ; The primary launcher is the direct-launch .vbs (fast path: ~5s to window).
 ; The in-app Reset pill runs the reset in-process; no separate reset shortcut
 ; is installed.

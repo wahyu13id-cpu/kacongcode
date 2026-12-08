@@ -667,7 +667,7 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} teised",
   "settings.about.firstPublished": "Esmakordselt avaldati USA-s Missouris",
   "settings.about.firstIllustrated": "Esmakordselt illustreeritud Londonis, Inglismaal",
-  "settings.about.website": "github.com/kacongcode/kacongcode",
+  "settings.about.website": "github.com/wahyu13id-cpu/kacongcode",
   "settings.about.description": "KacongCode, avatud lähtekoodiga kodeerimisagent",
   "settings.about.typeset": "Sisestatud Inter ja IBM Plex Mono",
   "settings.about.tagline": "AI ei saa ilma sinuta suurepärast tarkvara luua",

@@ -685,7 +685,7 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} других",
   "settings.about.firstPublished": "Први пут објављено у Мисурију, САД",
   "settings.about.firstIllustrated": "Први пут илустрован у Лондону, Енглеска",
-  "settings.about.website": "github.com/kacongcode/kacongcode",
+  "settings.about.website": "github.com/wahyu13id-cpu/kacongcode",
   "settings.about.description": "KacongCode, агент за кодирање отвореног кода",
   "settings.about.typeset": "Откуцано у Inter и IBM Plex Mono",
   "settings.about.tagline": "AI не може да направи одличан софтвер без вас",

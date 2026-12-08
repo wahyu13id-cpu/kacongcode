@@ -32,7 +32,7 @@ if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`VERSION must be semver-li
 const tag = process.env.KACONGCODE_TAG || `v${version}`
 if (tag !== `v${version}`) throw new Error(`KACONGCODE_TAG ${tag} does not match VERSION v${version}`)
 
-const repository = process.env.GITHUB_REPOSITORY || "kacongcode/kacongcode"
+const repository = process.env.GITHUB_REPOSITORY || "wahyu13id-cpu/kacongcode"
 const updateUrl =
   process.env.KACONGCODE_UPDATE_URL || `https://github.com/${repository}/releases/latest/download/KacongCode-Setup.exe`
 if (!updateUrl.startsWith("https://")) throw new Error(`KACONGCODE_UPDATE_URL must be https, got ${updateUrl}`)

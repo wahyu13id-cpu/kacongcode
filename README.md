@@ -92,10 +92,13 @@ disimpan lokal.
 
 ## Instalasi
 
+Semua file instalasi tersedia di halaman **Releases**:
+<https://github.com/wahyu13id-cpu/kacongcode/releases>
+
 ### Windows — pakai installer (disarankan)
 
 1. Buka halaman **Releases** repositori ini.
-2. Unduh file installer terbaru, misalnya `KacongCode-Setup-1.0.2.exe`.
+2. Unduh file installer terbaru, `KacongCode-Setup.exe`.
 3. Jalankan installer, lalu ikuti wizard sampai selesai.
 4. Setelah selesai, buka **KacongCode** dari **Start Menu**.
 
@@ -106,7 +109,7 @@ KacongCode, dan **Uninstall KacongCode** untuk menghapus aplikasi.
 
 Kalau kamu hanya butuh versi command line:
 
-1. Unduh `kacongcode-windows-x64.exe` dari halaman **Releases**.
+1. Unduh `kacongcode.exe` dari halaman **Releases** pada release terbaru.
 2. Simpan di folder pilihanmu, misalnya `C:\Tools\KacongCode\`.
 3. Tambahkan folder itu ke **PATH**, atau jalankan langsung dengan path lengkap.
 4. Buka PowerShell dan cek:

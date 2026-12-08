@@ -697,7 +697,7 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} drugih",
   "settings.about.firstPublished": "Prvič objavljeno v Missouriju, ZDA",
   "settings.about.firstIllustrated": "Prvič ilustrirano v Londonu v Angliji",
-  "settings.about.website": "github.com/kacongcode/kacongcode",
+  "settings.about.website": "github.com/wahyu13id-cpu/kacongcode",
   "settings.about.description": "KacongCode, odprtokodni agent za kodiranje",
   "settings.about.typeset": "Vrsta v Inter in IBM Plex Mono",
   "settings.about.tagline": "AI ne more zgraditi odlične programske opreme brez vas",

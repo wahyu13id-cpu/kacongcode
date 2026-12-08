@@ -188,7 +188,7 @@ export const SettingsAppearance: Component = () => {
               description={
                 <>
                   {language.t("settings.general.row.theme.description")}{" "}
-                  <ExternalLink class="settings-link" href="https://github.com/kacongcode/kacongcode#readme">
+                  <ExternalLink class="settings-link" href="https://github.com/wahyu13id-cpu/kacongcode#readme">
                     {language.t("common.learnMore")}
                   </ExternalLink>
                 </>

@@ -682,7 +682,7 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} dalších",
   "settings.about.firstPublished": "Poprvé publikováno v Missouri, USA",
   "settings.about.firstIllustrated": "Poprvé ilustrováno v Londýně, Anglie",
-  "settings.about.website": "github.com/kacongcode/kacongcode",
+  "settings.about.website": "github.com/wahyu13id-cpu/kacongcode",
   "settings.about.description": "KacongCode, open source kódovací agent",
   "settings.about.typeset": "Typová sada v Inter a IBM Plex Mono",
   "settings.about.tagline": "AI nemůže vytvořit skvělý software bez vás",

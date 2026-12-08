@@ -510,7 +510,7 @@ export const ProjectSettingsExtensions: Component<{
                 kind="skills"
                 empty={projectSkills().length === 0}
                 action={
-                  <ExternalLink class="settings-extension-link" href="https://github.com/kacongcode/kacongcode#readme">
+                  <ExternalLink class="settings-extension-link" href="https://github.com/wahyu13id-cpu/kacongcode#readme">
                     {language.t("settings.extensions.addSkills")}
                   </ExternalLink>
                 }

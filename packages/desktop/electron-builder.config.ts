@@ -222,7 +222,7 @@ export function getConfig() {
         productName: "KacongCode Dev",
         publish: {
           provider: "generic",
-          url: "https://github.com/kacongcode/kacongcode/releases/latest/download/",
+          url: "https://github.com/wahyu13id-cpu/kacongcode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
@@ -241,7 +241,7 @@ export function getConfig() {
         protocols: { name: "KacongCode Beta", schemes: ["opencode"] },
         publish: {
           provider: "generic",
-          url: "https://github.com/kacongcode/kacongcode/releases/latest/download/",
+          url: "https://github.com/wahyu13id-cpu/kacongcode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
@@ -265,7 +265,7 @@ export function getConfig() {
         dmg: { icon: "resources/icons/icon.icns" },
         publish: {
           provider: "generic",
-          url: "https://github.com/kacongcode/kacongcode/releases/latest/download/",
+          url: "https://github.com/wahyu13id-cpu/kacongcode/releases/latest/download/",
           channel: "latest",
         },
         deb: { fpm: [metainfoFpm(appId), legacyDesktopEntryFpm] },

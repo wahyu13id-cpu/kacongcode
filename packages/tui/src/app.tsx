@@ -1237,7 +1237,7 @@ function App() {
         name: "docs.open",
         title: "Open docs",
         run: () => {
-          openUrl("https://github.com/kacongcode/kacongcode#readme").catch(() => {})
+          openUrl("https://github.com/wahyu13id-cpu/kacongcode#readme").catch(() => {})
           dialog.clear()
         },
         category: "System",

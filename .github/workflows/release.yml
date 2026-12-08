@@ -21,7 +21,7 @@ env:
 jobs:
   build:
     name: build
-    if: github.repository == 'kacongcode/kacongcode'
+    if: github.repository == 'wahyu13id-cpu/kacongcode'
     runs-on: windows-latest
     timeout-minutes: 60
     outputs:
@@ -106,10 +106,59 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  linux-cli:
+    name: linux-cli
+    if: github.repository == 'wahyu13id-cpu/kacongcode'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          version="$(tr -d '[:space:]' < VERSION)"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "VERSION must be semver-like, got '$version'" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build standalone CLI
+        env:
+          OPENCODE_CHANNEL: prod
+          OPENCODE_VERSION: ${{ steps.version.outputs.version }}
+          KACONGCODE_CLI_DISTRIBUTION: "1"
+        run: bun run packages/cli/script/build.ts --single --baseline --skip-install --outdir=dist-cli-linux
+
+      - name: Stage release asset
+        run: |
+          mkdir -p dist/release-linux
+          install -m 0755 dist-cli-linux/cli-linux-x64-baseline/bin/opencode dist/release-linux/kacongcode-linux-x64
+          dist/release-linux/kacongcode-linux-x64 --version
+
+      - name: Upload Linux release asset
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          path: dist/release-linux
+          if-no-files-found: error
+          retention-days: 7
+
   publish:
     name: publish
-    needs: build
-    if: github.repository == 'kacongcode/kacongcode' && github.ref_type == 'tag'
+    needs: [build, linux-cli]
+    if: github.repository == 'wahyu13id-cpu/kacongcode' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -121,21 +170,32 @@ jobs:
           name: release-assets
           path: dist/release
 
+      - name: Download Linux release asset
+        uses: actions/download-artifact@v4
+        with:
+          name: release-linux
+          path: dist/release
+
+      - name: Add Linux checksum
+        working-directory: dist/release
+        run: sha256sum kacongcode-linux-x64 >> SHA256SUMS
+
       - name: Verify checksums
         working-directory: dist/release
         run: sha256sum -c SHA256SUMS
 
-      - name: Publish draft release
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: KacongCode ${{ needs.build.outputs.version }}
-          draft: true
+          draft: false
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
             dist/release/KacongCode-Setup.exe
             dist/release/kacongcode.exe
+            dist/release/kacongcode-linux-x64
             dist/release/install-cli.ps1
             dist/release/cli.json
             dist/release/KacongCode-${{ needs.build.outputs.version }}-source.zip

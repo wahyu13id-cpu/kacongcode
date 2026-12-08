@@ -58,14 +58,14 @@ const desktopUpdate = () =>
     title: "KacongCode updates through the desktop app",
     detail:
       "This CLI was installed with the KacongCode desktop app. Use the app's update prompt, or download and run the latest KacongCode installer.",
-    command: "https://github.com/kacongcode/kacongcode/releases/latest",
+    command: "https://github.com/wahyu13id-cpu/kacongcode/releases/latest",
     retry: "Install the new version, then open a new terminal.",
   })
 
 const standaloneManifestUrl = (version?: string) =>
   version
-    ? `https://github.com/kacongcode/kacongcode/releases/download/v${encodeURIComponent(version)}/cli.json`
-    : "https://github.com/kacongcode/kacongcode/releases/latest/download/cli.json"
+    ? `https://github.com/wahyu13id-cpu/kacongcode/releases/download/v${encodeURIComponent(version)}/cli.json`
+    : "https://github.com/wahyu13id-cpu/kacongcode/releases/latest/download/cli.json"
 
 const standaloneAssetKey = `${process.platform}-${process.arch}`
 
@@ -528,7 +528,7 @@ const make = Effect.gen(function* () {
         new UpgradeError({
           title: `KacongCode ${version} is not available`,
           detail: `The release tagged v${version} published CLI version ${manifest.version}.`,
-          command: "https://github.com/kacongcode/kacongcode/releases",
+          command: "https://github.com/wahyu13id-cpu/kacongcode/releases",
           retry: "Choose a version from the releases page, then run kacongcode upgrade again.",
         }),
       )
@@ -546,7 +546,7 @@ const make = Effect.gen(function* () {
         new UpgradeError({
           title: `KacongCode ${version} does not support this platform`,
           detail: `No CLI download is published for ${standaloneAssetKey}.`,
-          command: "https://github.com/kacongcode/kacongcode/releases",
+          command: "https://github.com/wahyu13id-cpu/kacongcode/releases",
           retry: "Download a release that matches your operating system and architecture.",
         }),
       )
@@ -560,7 +560,7 @@ const make = Effect.gen(function* () {
           {
             title: "Could not download the KacongCode CLI",
             detail: errorDetail(cause),
-            command: "https://github.com/kacongcode/kacongcode/releases",
+            command: "https://github.com/wahyu13id-cpu/kacongcode/releases",
             retry: "Check your network, then run kacongcode upgrade again.",
           },
           { cause },
@@ -571,7 +571,7 @@ const make = Effect.gen(function* () {
         new UpgradeError({
           title: "Could not download the KacongCode CLI",
           detail: `The release download returned HTTP ${response.status}.`,
-          command: "https://github.com/kacongcode/kacongcode/releases",
+          command: "https://github.com/wahyu13id-cpu/kacongcode/releases",
           retry: "Try again in a few minutes.",
         }),
       )
@@ -593,7 +593,7 @@ const make = Effect.gen(function* () {
         new UpgradeError({
           title: "The KacongCode CLI download did not match its checksum",
           detail: "The downloaded file was incomplete or had been modified.",
-          command: "https://github.com/kacongcode/kacongcode/releases",
+          command: "https://github.com/wahyu13id-cpu/kacongcode/releases",
           retry: "Download the release again from the official releases page.",
         }),
       )

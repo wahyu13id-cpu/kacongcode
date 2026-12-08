@@ -43,13 +43,13 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 
   <content_rating type="oars-1.1" />
 
-  <url type="bugtracker">https://github.com/kacongcode/kacongcode/issues</url>
-  <url type="homepage">https://github.com/kacongcode/kacongcode</url>
-  <url type="vcs-browser">https://github.com/kacongcode/kacongcode</url>
+  <url type="bugtracker">https://github.com/wahyu13id-cpu/kacongcode/issues</url>
+  <url type="homepage">https://github.com/wahyu13id-cpu/kacongcode</url>
+  <url type="vcs-browser">https://github.com/wahyu13id-cpu/kacongcode</url>
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/kacongcode/kacongcode/main/packages/web/src/assets/lander/screenshot.png</image>
+      <image>https://raw.githubusercontent.com/wahyu13id-cpu/kacongcode/main/packages/web/src/assets/lander/screenshot.png</image>
     </screenshot>
   </screenshots>
 </component>

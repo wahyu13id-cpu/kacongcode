@@ -101,7 +101,7 @@ export function createHomeProjectsController(home: HomeController) {
     },
     utility: {
       settings: openSettings,
-      help: () => platform.openExternal("https://github.com/kacongcode/kacongcode/issues"),
+      help: () => platform.openExternal("https://github.com/wahyu13id-cpu/kacongcode/issues"),
     },
   }
 }

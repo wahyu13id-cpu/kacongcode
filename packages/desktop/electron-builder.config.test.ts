@@ -55,7 +55,7 @@ test.each(channels)("channel identity for $channel", ({ channel, appId }) => {
   // only what electron-builder records for packaged metadata.
   expect(config.publish).toEqual({
     provider: "generic",
-    url: "https://github.com/kacongcode/kacongcode/releases/latest/download/",
+    url: "https://github.com/wahyu13id-cpu/kacongcode/releases/latest/download/",
     channel: "latest",
   })
   expect(config.extraMetadata?.desktopName).toBe(`${appId}.desktop`)

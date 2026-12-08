@@ -1032,7 +1032,7 @@ export const dict = {
   "kacongcode.version.aria": "Current version v{{version}} — click to copy",
   "kacongcode.version.label": "v{{version}}",
   "kacongcode.version.copied": "copied",
-  "settings.about.website": "github.com/kacongcode/kacongcode",
+  "settings.about.website": "github.com/wahyu13id-cpu/kacongcode",
   "settings.about.description": "KacongCode, the open-source coding agent",
   "settings.about.typeset": "Typeset in Inter and IBM Plex Mono",
   "settings.about.notices.title": "Third-party notices",

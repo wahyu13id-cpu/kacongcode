@@ -33,7 +33,7 @@ const POLL_INTERVAL_MS = 6 * 60 * 60 * 1000
 const FETCH_TIMEOUT_MS = 10_000
 const DOWNLOAD_TIMEOUT_MS = 10 * 60 * 1000
 
-const UPDATE_FEED = "https://github.com/kacongcode/kacongcode/releases/latest/download/update.json"
+const UPDATE_FEED = "https://github.com/wahyu13id-cpu/kacongcode/releases/latest/download/update.json"
 
 type UpdateMeta = {
   version: string

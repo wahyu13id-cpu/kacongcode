@@ -274,7 +274,7 @@ export const SettingsExtensions: Component<{
                 <span class="settings-extension-heading text-13-medium">
                   {language.t("settings.extensions.availableAll")}
                 </span>
-                <ExternalLink class="settings-extension-link text-13-regular" href="https://github.com/kacongcode/kacongcode#readme">
+                <ExternalLink class="settings-extension-link text-13-regular" href="https://github.com/wahyu13id-cpu/kacongcode#readme">
                   {language.t("settings.extensions.addSkills")}
                 </ExternalLink>
               </div>
