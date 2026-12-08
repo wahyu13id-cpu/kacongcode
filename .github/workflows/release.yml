@@ -138,6 +138,7 @@ jobs:
         env:
           OPENCODE_CHANNEL: prod
           OPENCODE_VERSION: ${{ steps.version.outputs.version }}
+          OPENCODE_TARGET: linux-x64-baseline
           KACONGCODE_CLI_DISTRIBUTION: "1"
         run: bun run packages/cli/script/build.ts --single --baseline --skip-install --outdir=dist-cli-linux
 
