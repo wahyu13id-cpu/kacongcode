@@ -3,7 +3,7 @@
 // Setup. Called by .github/workflows/release.yml after the CLI and desktop
 // builds finish; also usable locally.
 //
-// Layout produced (matches installer/KacongCode-Setup.iss):
+// Layout produced (matches installer/kacongcode-windows-x64.iss):
 //   installer/app/electron/electron.exe
 //   installer/app/desktop-pkg/{package.json,out,resources,node_modules}
 //   installer/app/shortcuts/{KacongCode.vbs,kacongcode.cmd}
@@ -154,5 +154,5 @@ const iscc = (await Promise.all(isccCandidates.map(async (file) => ((await exist
 )
 if (!iscc) throw new Error("ISCC.exe not found; install Inno Setup 6 or set ISCC")
 
-await $`${iscc} /DAppVersion=${version} ${path.join("installer", "KacongCode-Setup.iss")}`
-console.log(`installer written to installer/dist/KacongCode-Setup.exe`)
+await $`${iscc} /DAppVersion=${version} ${path.join("installer", "kacongcode-windows-x64.iss")}`
+console.log(`installer written to installer/dist/kacongcode-windows-x64.exe`)

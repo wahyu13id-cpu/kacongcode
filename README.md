@@ -98,7 +98,7 @@ Semua file instalasi tersedia di halaman **Releases**:
 ### Windows — pakai installer (disarankan)
 
 1. Buka halaman **Releases** repositori ini.
-2. Unduh file installer terbaru, `KacongCode-Setup.exe`.
+2. Unduh file installer terbaru, `kacongcode-windows-x64.exe`.
 3. Jalankan installer, lalu ikuti wizard sampai selesai.
 4. Setelah selesai, buka **KacongCode** dari **Start Menu**.
 

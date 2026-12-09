@@ -12,7 +12,7 @@
 // Output: installer/deps/electron/electron.exe
 //
 // Override the version with KACONGCODE_ELECTRON_VERSION. The installer is x64
-// only (installer/KacongCode-Setup.iss allows x64compatible).
+// only (installer/kacongcode-windows-x64.iss allows x64compatible).
 import { $ } from "bun"
 import { createHash } from "node:crypto"
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises"

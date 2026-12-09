@@ -2,12 +2,12 @@
 // Assembles and verifies the files attached to a GitHub release.
 //
 // Inputs (produced earlier in the release job):
-//   installer/dist/KacongCode-Setup.exe
+//   installer/dist/kacongcode-windows-x64.exe
 //   packages/cli/dist-cli/cli-windows-x64-baseline/bin/opencode.exe
 //   script/install-cli.ps1
 //
 // Output: dist/release/
-//   KacongCode-Setup.exe
+//   kacongcode-windows-x64.exe
 //   kacongcode.exe
 //   install-cli.ps1
 //   KacongCode-<version>-source.zip
@@ -34,14 +34,14 @@ if (tag !== `v${version}`) throw new Error(`KACONGCODE_TAG ${tag} does not match
 
 const repository = process.env.GITHUB_REPOSITORY || "wahyu13id-cpu/kacongcode"
 const updateUrl =
-  process.env.KACONGCODE_UPDATE_URL || `https://github.com/${repository}/releases/latest/download/KacongCode-Setup.exe`
+  process.env.KACONGCODE_UPDATE_URL || `https://github.com/${repository}/releases/latest/download/kacongcode-windows-x64.exe`
 if (!updateUrl.startsWith("https://")) throw new Error(`KACONGCODE_UPDATE_URL must be https, got ${updateUrl}`)
 
-const installer = "installer/dist/KacongCode-Setup.exe"
+const installer = "installer/dist/kacongcode-windows-x64.exe"
 const cli = "packages/cli/dist-cli/cli-windows-x64-baseline/bin/opencode.exe"
 const installScript = "script/install-cli.ps1"
 const release = path.join(root, "dist", "release")
-const installerName = "KacongCode-Setup.exe"
+const installerName = "kacongcode-windows-x64.exe"
 const cliName = "kacongcode.exe"
 const sourceName = `KacongCode-${version}-source.zip`
 

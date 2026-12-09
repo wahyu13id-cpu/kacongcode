@@ -107,7 +107,7 @@ async function downloadVerify(meta: UpdateMeta): Promise<string | undefined> {
   // Fresh filename per version so a failed previous download doesn't
   // leave a stale file that passes the sha check later for the wrong
   // version string.
-  const dest = path.join(dir, `KacongCode-Setup-${meta.version.replace(/[^A-Za-z0-9._-]/g, "_")}.exe`)
+  const dest = path.join(dir, `kacongcode-windows-x64-${meta.version.replace(/[^A-Za-z0-9._-]/g, "_")}.exe`)
 
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS)

@@ -16,7 +16,7 @@ permissions:
 
 env:
   OPENCODE_CHANNEL: prod
-  KACONGCODE_UPDATE_URL: https://github.com/${{ github.repository }}/releases/latest/download/KacongCode-Setup.exe
+  KACONGCODE_UPDATE_URL: https://github.com/${{ github.repository }}/releases/latest/download/kacongcode-windows-x64.exe
 
 jobs:
   build:
@@ -194,7 +194,7 @@ jobs:
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
-            dist/release/KacongCode-Setup.exe
+            dist/release/kacongcode-windows-x64.exe
             dist/release/kacongcode.exe
             dist/release/kacongcode-linux-x64
             dist/release/install-cli.ps1
