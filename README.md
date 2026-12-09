@@ -48,7 +48,7 @@ sendiri. Cocok kalau kamu ingin perilaku model yang konsisten di semua project.
 ### Full OpenCode experience
 Semua yang kamu kenal dari OpenCode tetap ada: session, tool, plugin, project,
 dan local agent runtime. Bedanya, semuanya dibungkus dengan antarmuka
-**KacongCode** yang lebih rapi dan mudah dipakai.
+**KacongCode** (KacongCode interface) yang lebih rapi dan mudah dipakai.
 
 ### Windows desktop app
 Tersedia aplikasi desktop Windows berupa **installer normal** — tinggal
