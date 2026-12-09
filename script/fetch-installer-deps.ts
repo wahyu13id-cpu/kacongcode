@@ -19,19 +19,16 @@ const root = path.resolve(import.meta.dir, "..")
 process.chdir(root)
 
 const DEFAULT_TOR_URL =
-  "https://dist.torproject.org/torbrowser/16.0.3/tor-expert-bundle-windows-x86_64-16.0.3.tar.gz"
-const DEFAULT_TOR_SHA256 = "b70cabe2b93b5b1fd144466e42afaabe7a1a470228912657b3b5776e9cb7a9f1"
+  "https://dist.torproject.org/torbrowser/16.0.4/tor-expert-bundle-windows-x86_64-16.0.4.tar.gz"
+const DEFAULT_TOR_SHA256 = "a604c095282582fb7a466a47c945715f0ea148cbe8bbfe71a070970c702dbbd9"
 const DEFAULT_CURL_URL =
   "https://github.com/lexiforest/curl-impersonate/releases/download/v2.3.2/curl-impersonate-v2.3.2.x86_64-win32.tar.gz"
 const DEFAULT_CURL_SHA256 = "94affc91c64991552403d427cf0e6656ee74f85dcbe58c0ba389f540819f40db"
 
-const torUrl = process.env.TOR_EXPERT_URL || DEFAULT_TOR_URL
-const curlUrl = process.env.CURL_IMPERSONATE_URL || DEFAULT_CURL_URL
-const torSha256 =
-  process.env.TOR_EXPERT_SHA256 || (torUrl === DEFAULT_TOR_URL ? DEFAULT_TOR_SHA256 : undefined)
-const curlSha256 =
-  process.env.CURL_IMPERSONATE_SHA256 ||
-  (curlUrl === DEFAULT_CURL_URL ? DEFAULT_CURL_SHA256 : undefined)
+const torUrl = process.env.TOR_EXPERT_URL
+const curlUrl = process.env.CURL_IMPERSONATE_URL
+const torSha256 = process.env.TOR_EXPERT_SHA256
+const curlSha256 = process.env.CURL_IMPERSONATE_SHA256
 
 const work = path.join(root, "installer", ".deps-download")
 await rm(work, { recursive: true, force: true })
@@ -50,8 +47,26 @@ async function download(url: string, name: string, expected?: string) {
   return target
 }
 
-async function find(dir: string, match: (name: string) => boolean): Promise<string | undefined> {
-  for (const entry of await readdir(dir, { withFileTypes: true })) {
+// A stale repository override must not block a release. Try the reviewed
+// override first, then fall back to the pinned stable build.
+async function resolve(
+  url: string | undefined,
+  sha: string | undefined,
+  fallbackUrl: string,
+  fallbackSha: string,
+  name: (url: string) => string,
+) {
+  if (!url) return download(fallbackUrl, name(fallbackUrl), fallbackSha)
+  try {
+    return await download(url, name(url), sha)
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error)
+    console.warn(`installer dependency override failed, using pinned build: ${reason}`)
+    return download(fallbackUrl, name(fallbackUrl), fallbackSha)
+  }
+}
+
+async function find(dir: string, match: (name: string) => boolean): Promise<string | undefined> {  for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name)
     if (entry.isDirectory()) {
       const nested = await find(full, match)
@@ -65,8 +80,10 @@ async function find(dir: string, match: (name: string) => boolean): Promise<stri
 
 async function extract(archive: string, into: string) {
   await mkdir(into, { recursive: true })
-  if (archive.endsWith(".zip")) await $`tar -xf ${archive} -C ${into}`
-  else await $`tar -xzf ${archive} -C ${into}`
+  // Windows bsdtar detects the format and preserves the archive owner; GNU tar
+  // on the dev box needs --no-same-owner for archives built on Windows.
+  if (process.platform === "win32") await $`tar -xf ${archive} -C ${into}`
+  else await $`tar --no-same-owner -xf ${archive} -C ${into}`
 }
 
 async function exists(target: string) {
@@ -78,7 +95,7 @@ async function exists(target: string) {
   }
 }
 
-const torArchive = await download(torUrl, "tor-expert-bundle.tar.gz", torSha256)
+const torArchive = await resolve(torUrl, torSha256, DEFAULT_TOR_URL, DEFAULT_TOR_SHA256, () => "tor-expert-bundle.tar.gz")
 await extract(torArchive, path.join(work, "tor"))
 const torExe = await find(path.join(work, "tor"), (name) => name === "tor.exe")
 if (!torExe) throw new Error("tor.exe not found in the Tor Expert Bundle")
@@ -90,10 +107,12 @@ await cp(torExe, "installer/deps/tor/tor.exe")
 if (geoip) await cp(geoip, "installer/deps/tor/geoip")
 if (geoip6) await cp(geoip6, "installer/deps/tor/geoip6")
 
-const curlArchive = await download(
+const curlArchive = await resolve(
   curlUrl,
-  curlUrl.endsWith(".zip") ? "curl-impersonate.zip" : "curl-impersonate.tar.gz",
   curlSha256,
+  DEFAULT_CURL_URL,
+  DEFAULT_CURL_SHA256,
+  (url) => (url.endsWith(".zip") ? "curl-impersonate.zip" : "curl-impersonate.tar.gz"),
 )
 await extract(curlArchive, path.join(work, "curl"))
 const curlExe = await find(path.join(work, "curl"), (name) => name === "curl-impersonate.exe")
